@@ -12,11 +12,7 @@ sealed class InputLibraryFilter
         if (string.IsNullOrWhiteSpace(str))
             return false;
 
-        bool ok = Enum.TryParse(
-            value: str,
-            ignoreCase: true,
-            out BookState state);
-
+        bool ok = Enum.TryParse(str, true, out BookState state);
         if (!ok)
             return false;
 
@@ -26,33 +22,21 @@ sealed class InputLibraryFilter
 
     public void NameContains(string? str)
     {
-        if (string.IsNullOrWhiteSpace(str))
-            str = null;
-
-        _impl.NameContains = str;
+        _impl.NameContains = string.IsNullOrWhiteSpace(str) ? null : str;
     }
 
     public void NameNotContains(string? str)
     {
-        if (string.IsNullOrWhiteSpace(str))
-            str = null;
-
-        _impl.NameNotContains = str;
+        _impl.NameNotContains = string.IsNullOrWhiteSpace(str) ? null : str;
     }
 
     public void Author(string? str)
     {
-        if (string.IsNullOrWhiteSpace(str))
-            str = null;
-
-        _impl.Author = str;
+        _impl.Author = string.IsNullOrWhiteSpace(str) ? null : str;
     }
 
     public void NameStartsWith(string? str)
     {
-        if (string.IsNullOrWhiteSpace(str))
-            str = null;
-
-        _impl.NameStartsWith = str;
+        _impl.NameStartsWith = string.IsNullOrWhiteSpace(str) ? null : str;
     }
 }
